@@ -1,0 +1,561 @@
+package src;
+
+public class RubiksTurning {
+    private static String[] Tperm = new String[]{"R", "U", "Rp", "Up", "Rp", "F", "R2", "Up", "Rp", "Up", "R", "U", "Rp", "Fp"};
+    private static String[] Japerm = new String[]{"R", "U", "Rp", "Fp", "R", "U", "Rp", "Up", "Rp", "F", "R2", "Up", "Rp", "Up"};
+    private static String[] Jbperm = new String[]{"L", "Up", "Rp", "U", "Lp", "U2", "R", "Up", "Rp", "U2", "R"};
+    private static String[] Yperm = new String[]{"F", "R", "Up", "Rp", "Up", "R", "U", "Rp", "Fp", "R", "U", "Rp", "Up", "Rp", "F", "R", "Fp"};
+    private static String[] Rperm= new String[]{"R", "Up", "Rp", "Up", "R", "U", "R", "D", "Rp", "Up", "R", "Dp", "Rp", "U2", "Rp"};
+
+    public static void Notation(RubiksCube cube,String notation) {
+        String[][] temp = new String[][]{{"idk1","idk2","idk3"},{"idk1","idk2","idk3"},{"idk1","idk2","idk3"}};
+        switch (notation) {
+            case "U":
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.white[0][2];
+                cube.white[0][2] = cube.white[0][0];
+                cube.white[0][0] = cube.white[2][0];
+                cube.white[2][0] = cube.white[2][2];
+                cube.white[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.white[0][1];
+                cube.white[0][1] = cube.white[1][0];
+                cube.white[1][0] = cube.white[2][1];
+                cube.white[2][1] = cube.white[1][2];
+                cube.white[1][2] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                temp [0] = cube.orange[0];
+                cube.orange [0] = cube.green[0];
+                cube.green[0] = cube.red[0];
+                cube.red[0] = cube.blue[0];
+                cube.blue[0] = temp[0];
+                break;
+            case "D":
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.yellow[1][2];
+                cube.yellow[1][2] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                temp [0] = cube.blue[2];
+                cube.blue [2] = cube.red[2];
+                cube.red[2] = cube.green[2];
+                cube.green[2] = cube.orange[2];
+                cube.orange[2] = temp[0];
+                break;
+            case "B":
+                //Výměna hroní vrstvy
+                temp [0][0] = cube.blue[0][2];
+                cube.blue[0][2] = cube.blue[0][0];
+                cube.blue[0][0] = cube.blue[2][0];
+                cube.blue[2][0] = cube.blue[2][2];
+                cube.blue[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.blue[0][1];
+                cube.blue[0][1] = cube.blue[1][0];
+                cube.blue[1][0] = cube.blue[2][1];
+                cube.blue[2][1] = cube.blue[1][2];
+                cube.blue[1][2] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = cube.orange[2][0];
+                cube.orange[2][0] = cube.white[0][0];
+                cube.white[0][0] = cube.red[0][2];
+                cube.red[0][2] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.orange[0][0];
+                cube.orange[0][0] = cube.white[0][2];
+                cube.white[0][2] = cube.red[2][2];
+                cube.red[2][2] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.orange[1][0];
+                cube.orange[1][0] = cube.white[0][1];
+                cube.white[0][1] = cube.red[1][2];
+                cube.red[1][2] = temp[0][0];
+                break;
+            case "F":
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.green[0][2];
+                cube.green[0][2] = cube.green[0][0];
+                cube.green[0][0] = cube.green[2][0];
+                cube.green[2][0] = cube.green[2][2];
+                cube.green[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.green[0][1];
+                cube.green[0][1] = cube.green[1][0];
+                cube.green[1][0] = cube.green[2][1];
+                cube.green[2][1] = cube.green[1][2];
+                cube.green[1][2] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.red[0][0];
+                cube.red[0][0] = cube.white[2][0];
+                cube.white[2][0] = cube.orange[2][2];
+                cube.orange[2][2] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.red[2][0];
+                cube.red[2][0] = cube.white[2][2];
+                cube.white[2][2] = cube.orange[0][2];
+                cube.orange[0][2] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = cube.red[1][0];
+                cube.red[1][0] = cube.white[2][1];
+                cube.white[2][1] = cube.orange[1][2];
+                cube.orange[1][2] = temp[0][0];
+                break;
+            case "R":
+                //Výměna hroní vrstvy
+                temp [0][0] = cube.red[0][2];
+                cube.red[0][2] = cube.red[0][0];
+                cube.red[0][0] = cube.red[2][0];
+                cube.red[2][0] = cube.red[2][2];
+                cube.red[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.red[0][1];
+                cube.red[0][1] = cube.red[1][0];
+                cube.red[1][0] = cube.red[2][1];
+                cube.red[2][1] = cube.red[1][2];
+                cube.red[1][2] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = cube.blue[0][0];
+                cube.blue[0][0] = cube.white[2][2];
+                cube.white[2][2] = cube.green[2][2];
+                cube.green[2][2] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.blue[2][0];
+                cube.blue[2][0] = cube.white[0][2];
+                cube.white[0][2] = cube.green[0][2];
+                cube.green[0][2] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.yellow[1][2];
+                cube.yellow[1][2] = cube.blue[1][0];
+                cube.blue[1][0] = cube.white[1][2];
+                cube.white[1][2] = cube.green[1][2];
+                cube.green[1][2] = temp[0][0];
+                break;
+            case "L":
+                //Výměna hroní vrstvy
+                temp [0][0] = cube.orange[0][2];
+                cube.orange[0][2] = cube.orange[0][0];
+                cube.orange[0][0] = cube.orange[2][0];
+                cube.orange[2][0] = cube.orange[2][2];
+                cube.orange[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.orange[0][1];
+                cube.orange[0][1] = cube.orange[1][0];
+                cube.orange[1][0] = cube.orange[2][1];
+                cube.orange[2][1] = cube.orange[1][2];
+                cube.orange[1][2] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.green[2][0];
+                cube.green[2][0] = cube.white[2][0];
+                cube.white[2][0] = cube.blue[0][2];
+                cube.blue[0][2] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.green[0][0];
+                cube.green[0][0] = cube.white[0][0];
+                cube.white[0][0] = cube.blue[2][2];
+                cube.blue[2][2] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.green[1][0];
+                cube.green[1][0] = cube.white[1][0];
+                cube.white[1][0] = cube.blue[1][2];
+                cube.blue[1][2] = temp[0][0];
+                break;
+            case "Up" :
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.white[2][2];
+                cube.white[2][2] = cube.white[2][0];
+                cube.white[2][0] = cube.white[0][0];
+                cube.white[0][0] = cube.white[0][2];
+                cube.white[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.white[1][2];
+                cube.white[1][2] = cube.white[2][1];
+                cube.white[2][1] = cube.white[1][0];
+                cube.white[1][0] = cube.white[0][1];
+                cube.white[0][1] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                temp [0] = cube.blue[0];
+                cube.blue [0] = cube.red[0];
+                cube.red[0] = cube.green[0];
+                cube.green[0] = cube.orange[0];
+                cube.orange[0] = temp[0];
+                break;
+            case "Dp":
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.yellow[1][2];
+                cube.yellow[1][2] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                temp [0] = cube.orange[2];
+                cube.orange [2] = cube.green[2];
+                cube.green[2] = cube.red[2];
+                cube.red[2] = cube.blue[2];
+                cube.blue[2] = temp[0];
+                break;
+            case "Bp":
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.blue[2][2];
+                cube.blue[2][2] = cube.blue[2][0];
+                cube.blue[2][0] = cube.blue[0][0];
+                cube.blue[0][0] = cube.blue[0][2];
+                cube.blue[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.blue[1][2];
+                cube.blue[1][2] = cube.blue[2][1];
+                cube.blue[2][1] = cube.blue[1][0];
+                cube.blue[1][0] = cube.blue[0][1];
+                cube.blue[0][1] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.red[0][2];
+                cube.red[0][2] = cube.white[0][0];
+                cube.white[0][0] = cube.orange[2][0];
+                cube.orange[2][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.red[2][2];
+                cube.red[2][2] = cube.white[0][2];
+                cube.white[0][2] = cube.orange[0][0];
+                cube.orange[0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.red[1][2];
+                cube.red[1][2] = cube.white[0][1];
+                cube.white[0][1] = cube.orange[1][0];
+                cube.orange[1][0] = cube.yellow[2][1];
+                cube.yellow[2][1] = temp[0][0];
+                break;
+            case "Fp":
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.green[2][2];
+                cube.green[2][2] = cube.green[2][0];
+                cube.green[2][0] = cube.green[0][0];
+                cube.green[0][0] = cube.green[0][2];
+                cube.green[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.green[1][2];
+                cube.green[1][2] = cube.green[2][1];
+                cube.green[2][1] = cube.green[1][0];
+                cube.green[1][0] = cube.green[0][1];
+                cube.green[0][1] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.orange[2][2];
+                cube.orange[2][2] = cube.white[2][0];
+                cube.white[2][0] = cube.red[0][0];
+                cube.red[0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.orange[0][2];
+                cube.orange[0][2] = cube.white[2][2];
+                cube.white[2][2] = cube.red[2][0];
+                cube.red[2][0] = cube.yellow[0][0];
+                cube.yellow[0][0] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.orange[1][2];
+                cube.orange[1][2] = cube.white[2][1];
+                cube.white[2][1] = cube.red[1][0];
+                cube.red[1][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = temp[0][0];
+                break;
+            case "Rp":
+                temp [0][0] = cube.red[2][2];
+                cube.red[2][2] = cube.red[2][0];
+                cube.red[2][0] = cube.red[0][0];
+                cube.red[0][0] = cube.red[0][2];
+                cube.red[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.red[1][2];
+                cube.red[1][2] = cube.red[2][1];
+                cube.red[2][1] = cube.red[1][0];
+                cube.red[1][0] = cube.red[0][1];
+                cube.red[0][1] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.green[0][2];
+                cube.green[0][2] = cube.white[0][2];
+                cube.white[0][2] = cube.blue[2][0];
+                cube.blue[2][0] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = cube.green[2][2];
+                cube.green[2][2] = cube.white[2][2];
+                cube.white[2][2] = cube.blue[0][0];
+                cube.blue[0][0] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.yellow[1][2];
+                cube.yellow[1][2] = cube.green[1][2];
+                cube.green[1][2] = cube.white[1][2];
+                cube.white[1][2] = cube.blue[1][0];
+                cube.blue[1][0] = temp[0][0];
+                break;
+            case "Lp":
+                //Výměna hroní vrstvy
+                temp [0][0] = cube.orange[2][2];
+                cube.orange[2][2] = cube.orange[2][0];
+                cube.orange[2][0] = cube.orange[0][0];
+                cube.orange[0][0] = cube.orange[0][2];
+                cube.orange[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.orange[1][2];
+                cube.orange[1][2] = cube.orange[2][1];
+                cube.orange[2][1] = cube.orange[1][0];
+                cube.orange[1][0] = cube.orange[0][1];
+                cube.orange[0][1] = temp [0][0];
+
+                // Výměna mezi vrstvma
+                // 1.rohy
+                temp [0][0] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.blue[2][2];
+                cube.blue[2][2] = cube.white[0][0];
+                cube.white[0][0] = cube.green[0][0];
+                cube.green[0][0] = temp[0][0];
+                // 2.rohy
+                temp [0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.blue[0][2];
+                cube.blue[0][2] = cube.white[2][0];
+                cube.white[2][0] = cube.green[2][0];
+                cube.green[2][0] = temp[0][0];
+                //hrany
+                temp [0][0] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.blue[1][2];
+                cube.blue[1][2] = cube.white[1][0];
+                cube.white[1][0] = cube.green[1][0];
+                cube.green[1][0] = temp[0][0];
+                break;
+            // Jsem línej, napsal jsem to rekuzí!!!
+            case "U2":
+                cube.Notation("U");
+                cube.Notation("U");
+                break;
+            case "D2":
+                cube.Notation("D");
+                cube.Notation("D");
+                break;
+            case "B2":
+                cube.Notation("B");
+                cube.Notation("B");
+                break;
+            case "F2":
+                cube.Notation("F");
+                cube.Notation("F");
+                break;
+            case "R2":
+                cube.Notation("R");
+                cube.Notation("R");
+                break;
+            case "L2":
+                cube.Notation("L");
+                cube.Notation("L");
+                break;
+            case "x":
+                temp [0][0] = cube.red[0][2];
+                cube.red[0][2] = cube.red[0][0];
+                cube.red[0][0] = cube.red[2][0];
+                cube.red[2][0] = cube.red[2][2];
+                cube.red[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.red[0][1];
+                cube.red[0][1] = cube.red[1][0];
+                cube.red[1][0] = cube.red[2][1];
+                cube.red[2][1] = cube.red[1][2];
+                cube.red[1][2] = temp [0][0];
+
+                temp [0][0] = cube.orange[2][2];
+                cube.orange[2][2] = cube.orange[2][0];
+                cube.orange[2][0] = cube.orange[0][0];
+                cube.orange[0][0] = cube.orange[0][2];
+                cube.orange[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.orange[1][2];
+                cube.orange[1][2] = cube.orange[2][1];
+                cube.orange[2][1] = cube.orange[1][0];
+                cube.orange[1][0] = cube.orange[0][1];
+                cube.orange[0][1] = temp [0][0];
+
+                temp = cube.white;
+                cube.white = cube.green;
+                cube.green = cube.yellow;
+                cube.yellow = cube.blue;
+                cube.blue =  temp;
+                break;
+            case "y":
+                temp [0][0] = cube.white[2][2];
+                cube.white[2][2] = cube.white[2][0];
+                cube.white[2][0] = cube.white[0][0];
+                cube.white[0][0] = cube.white[0][2];
+                cube.white[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.white[1][2];
+                cube.white[1][2] = cube.white[2][1];
+                cube.white[2][1] = cube.white[1][0];
+                cube.white[1][0] = cube.white[0][1];
+                cube.white[0][1] = temp [0][0];
+
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.yellow[1][2];
+                cube.yellow[1][2] = temp [0][0];
+
+                temp = cube.green;
+                cube.green = cube.orange;
+                cube.orange = cube.blue;
+                cube.blue = cube.red;
+                cube.red =  temp;
+                break;
+            case "z":
+                temp [0][0] = cube.green[0][2];
+                cube.green[0][2] = cube.green[0][0];
+                cube.green[0][0] = cube.green[2][0];
+                cube.green[2][0] = cube.green[2][2];
+                cube.green[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.green[0][1];
+                cube.green[0][1] = cube.green[1][0];
+                cube.green[1][0] = cube.green[2][1];
+                cube.green[2][1] = cube.green[1][2];
+                cube.green[1][2] = temp [0][0];
+
+                temp [0][0] = cube.blue[2][2];
+                cube.blue[2][2] = cube.blue[2][0];
+                cube.blue[2][0] = cube.blue[0][0];
+                cube.blue[0][0] = cube.blue[0][2];
+                cube.blue[0][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.blue[1][2];
+                cube.blue[1][2] = cube.blue[2][1];
+                cube.blue[2][1] = cube.blue[1][0];
+                cube.blue[1][0] = cube.blue[0][1];
+                cube.blue[0][1] = temp [0][0];
+
+                temp = cube.white;
+                cube.white = cube.orange;
+                cube.orange = cube.yellow;
+                cube.yellow = cube.red;
+                cube.red =  temp;
+            case "Tperm":
+                for (int i = 0; i < Tperm.length; i++) {
+                    cube.Notation(Tperm[i]);
+                }
+                break;
+            case "Japerm":
+                for (int i = 0; i < Japerm.length; i++) {
+                    cube.Notation(Japerm[i]);
+                }
+                break;
+            case "Jbperm":
+                for (int i = 0; i < Jbperm.length; i++) {
+                    cube.Notation(Jbperm[i]);
+                }
+                break;
+            case "Yperm":
+                for (int i = 0; i < Yperm.length; i++) {
+                    cube.Notation(Yperm[i]);
+                }
+                break;
+            case "Rperm":
+                for (int i = 0; i < Rperm.length; i++) {
+                    cube.Notation(Rperm[i]);
+                }
+                break;
+            // vše udělám rekurzí!
+            case "r":
+                cube.Notation("x");
+                cube.Notation("L");
+
+                break;
+            case "l":
+                cube.Notation("x");
+                cube.Notation("x");
+                cube.Notation("x");
+                cube.Notation("R");
+                break;
+            case "u":
+                cube.Notation("y");
+                cube.Notation("D");
+                break;
+            case "d":
+                // Zde vložte kód pro provedení otáčení dolní strany (D)
+                break;
+            case "b":
+                // Zde vložte kód pro provedení otáčení zadní strany (B)
+                break;
+            case "f":
+                // Zde vložte kód pro provedení otáčení přední strany (F)
+                break;
+            case "rp":
+                // Zde vložte kód pro provedení inverzní otáčení pravé strany (Rp)
+                break;
+            case "lp":
+                // Zde vložte kód pro provedení inverzní otáčení levé strany (Lp)
+                break;
+            case "up":
+                // Zde vložte kód pro provedení inverzní otáčení horní strany (Up)
+                break;
+            case "dp":
+                // Zde vložte kód pro provedení inverzní otáčení dolní strany (Dp)
+                break;
+            case "bp":
+                // Zde vložte kód pro provedení inverzní otáčení zadní strany (Bp)
+                break;
+            case "fp":
+                // Zde vložte kód pro provedení inverzní otáčení přední strany (Fp)
+                break;
+
+
+
+        }
+    }
+
+
+
+}
