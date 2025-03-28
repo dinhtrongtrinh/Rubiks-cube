@@ -415,33 +415,33 @@ public class RubiksTurning {
                 cube.orange[1][0] = cube.orange[0][1];
                 cube.orange[0][1] = temp [0][0];
 
-                temp [0][0] = cube.yellow[2][2];
-                cube.yellow[2][2] = cube.yellow[0][0];
-                cube.yellow[0][0] = temp[0][0];
-                temp [0][0] = cube.yellow[0][2];
-                cube.yellow[0][2] = cube.yellow[2][0];
-                cube.yellow[1][2] = temp[0][0];
-
-                temp[0][0] = cube.yellow[0][1];
-                cube.yellow[0][1] = cube.yellow[2][1];
-                cube.yellow[2][1] = cube.yellow[0][0];
-                temp [0][0] = cube.yellow[1][2];
-                cube.yellow[1][2] = cube.yellow[1][0];
-                cube.yellow[1][0] = temp[0][0];
-
-                temp [0][0] = cube.white[2][2];
+                temp[0][0] = cube.white[2][2];
                 cube.white[2][2] = cube.white[0][0];
-                cube.white[0][0] = temp[0][0];
+                cube.white[0][0] = temp [0][0];
                 temp [0][0] = cube.white[0][2];
                 cube.white[0][2] = cube.white[2][0];
-                cube.white[1][2] = temp[0][0];
+                cube.white[2][0] = temp [0][0];
 
                 temp[0][0] = cube.white[0][1];
                 cube.white[0][1] = cube.white[2][1];
-                cube.white[2][1] = cube.white[0][0];
+                cube.white[2][1] = temp [0][0];
                 temp [0][0] = cube.white[1][2];
-                cube.white[1][2] = cube.white[1][0];
-                cube.white[1][0] = temp[0][0];
+                cube.white[1][2] = cube.white[0][2];
+                cube.white[0][2] = temp [0][0];
+
+                temp[0][0] = cube.blue[2][2];
+                cube.blue[2][2] = cube.blue[0][0];
+                cube.blue[0][0] = temp [0][0];
+                temp [0][0] = cube.blue[0][2];
+                cube.blue[0][2] = cube.blue[2][0];
+                cube.blue[2][0] = temp [0][0];
+
+                temp[0][0] = cube.blue[0][1];
+                cube.blue[0][1] = cube.blue[2][1];
+                cube.blue[2][1] = temp [0][0];
+                temp [0][0] = cube.blue[1][2];
+                cube.blue[1][2] = cube.blue[0][2];
+                cube.blue[0][2] = temp [0][0];
 
                 temp = cube.white;
                 cube.white = cube.green;
@@ -450,35 +450,37 @@ public class RubiksTurning {
                 cube.blue =  temp;
                 break;
             case "y":
-                temp [0][0] = cube.white[2][2];
-                cube.white[2][2] = cube.white[2][0];
-                cube.white[2][0] = cube.white[0][0];
-                cube.white[0][0] = cube.white[0][2];
-                cube.white[0][2] = temp [0][0];
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.white[0][2];
+                cube.white[0][2] = cube.white[0][0];
+                cube.white[0][0] = cube.white[2][0];
+                cube.white[2][0] = cube.white[2][2];
+                cube.white[2][2] = temp [0][0];
                 //  Výměna horní vrstvy hrany
-                temp [0][0] = cube.white[1][2];
-                cube.white[1][2] = cube.white[2][1];
-                cube.white[2][1] = cube.white[1][0];
-                cube.white[1][0] = cube.white[0][1];
-                cube.white[0][1] = temp [0][0];
+                temp [0][0] = cube.white[0][1];
+                cube.white[0][1] = cube.white[1][0];
+                cube.white[1][0] = cube.white[2][1];
+                cube.white[2][1] = cube.white[1][2];
+                cube.white[1][2] = temp [0][0];
 
-                temp [0][0] = cube.yellow[0][2];
-                cube.yellow[0][2] = cube.yellow[0][0];
-                cube.yellow[0][0] = cube.yellow[2][0];
-                cube.yellow[2][0] = cube.yellow[2][2];
-                cube.yellow[2][2] = temp [0][0];
+                //  Výměna hroní vrstvy rohy
+                temp [0][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = temp [0][0];
                 //  Výměna horní vrstvy hrany
-                temp [0][0] = cube.yellow[0][1];
-                cube.yellow[0][1] = cube.yellow[1][0];
-                cube.yellow[1][0] = cube.yellow[2][1];
-                cube.yellow[2][1] = cube.yellow[1][2];
-                cube.yellow[1][2] = temp [0][0];
+                temp [0][0] = cube.yellow[1][2];
+                cube.yellow[1][2] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = temp [0][0];
 
                 temp = cube.green;
-                cube.green = cube.orange;
-                cube.orange = cube.blue;
-                cube.blue = cube.red;
-                cube.red =  temp;
+                cube.green = cube.red;
+                cube.red = cube.blue;
+                cube.blue = cube.orange;
+                cube.orange =  temp;
                 break;
             case "z":
                 temp [0][0] = cube.green[0][2];
@@ -492,6 +494,54 @@ public class RubiksTurning {
                 cube.green[1][0] = cube.green[2][1];
                 cube.green[2][1] = cube.green[1][2];
                 cube.green[1][2] = temp [0][0];
+
+                temp [0][0] = cube.orange[0][2];
+                cube.orange[0][2] = cube.orange[0][0];
+                cube.orange[0][0] = cube.orange[2][0];
+                cube.orange[2][0] = cube.orange[2][2];
+                cube.orange[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.orange[0][1];
+                cube.orange[0][1] = cube.orange[1][0];
+                cube.orange[1][0] = cube.orange[2][1];
+                cube.orange[2][1] = cube.orange[1][2];
+                cube.orange[1][2] = temp [0][0];
+
+                temp [0][0] = cube.red[0][2];
+                cube.red[0][2] = cube.red[0][0];
+                cube.red[0][0] = cube.red[2][0];
+                cube.red[2][0] = cube.red[2][2];
+                cube.red[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.red[0][1];
+                cube.red[0][1] = cube.red[1][0];
+                cube.red[1][0] = cube.red[2][1];
+                cube.red[2][1] = cube.red[1][2];
+                cube.red[1][2] = temp [0][0];
+
+                temp [0][0] = cube.white[0][2];
+                cube.white[0][2] = cube.white[0][0];
+                cube.white[0][0] = cube.white[2][0];
+                cube.white[2][0] = cube.white[2][2];
+                cube.white[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.white[0][1];
+                cube.white[0][1] = cube.white[1][0];
+                cube.white[1][0] = cube.white[2][1];
+                cube.white[2][1] = cube.white[1][2];
+                cube.white[1][2] = temp [0][0];
+
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.yellow[0][0];
+                cube.yellow[0][0] = cube.yellow[2][0];
+                cube.yellow[2][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = temp [0][0];
+                //  Výměna horní vrstvy hrany
+                temp [0][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = cube.yellow[1][0];
+                cube.yellow[1][0] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.yellow[1][2];
+                cube.yellow[1][2] = temp [0][0];
 
                 temp [0][0] = cube.blue[2][2];
                 cube.blue[2][2] = cube.blue[2][0];
@@ -510,6 +560,7 @@ public class RubiksTurning {
                 cube.orange = cube.yellow;
                 cube.yellow = cube.red;
                 cube.red =  temp;
+                break;
             case "Tperm":
                 for (String s : Tperm) {
                     cube.Notation(s);
@@ -539,7 +590,6 @@ public class RubiksTurning {
             case "r":
                 cube.Notation("x");
                 cube.Notation("L");
-
                 break;
             case "l":
                 cube.Notation("x");
@@ -552,31 +602,50 @@ public class RubiksTurning {
                 cube.Notation("D");
                 break;
             case "d":
-                // Zde vložte kód pro provedení otáčení dolní strany (D)
+                cube.Notation("y");
+                cube.Notation("y");
+                cube.Notation("y");
+                cube.Notation("U");
                 break;
             case "b":
-                // Zde vložte kód pro provedení otáčení zadní strany (B)
+               cube.Notation("z");
+               cube.Notation("z");
+               cube.Notation("z");
+               cube.Notation("F");
                 break;
             case "f":
-                // Zde vložte kód pro provedení otáčení přední strany (F)
+                cube.Notation("z");
+                cube.Notation("B");
                 break;
             case "rp":
-                // Zde vložte kód pro provedení inverzní otáčení pravé strany (Rp)
+                cube.Notation("r");
+                cube.Notation("r");
+                cube.Notation("r");
                 break;
             case "lp":
-                // Zde vložte kód pro provedení inverzní otáčení levé strany (Lp)
+                cube.Notation("l");
+                cube.Notation("l");
+                cube.Notation("l");
                 break;
             case "up":
-                // Zde vložte kód pro provedení inverzní otáčení horní strany (Up)
+                cube.Notation("u");
+                cube.Notation("u");
+                cube.Notation("u");
                 break;
             case "dp":
-                // Zde vložte kód pro provedení inverzní otáčení dolní strany (Dp)
+                cube.Notation("d");
+                cube.Notation("d");
+                cube.Notation("d");
                 break;
             case "bp":
-                // Zde vložte kód pro provedení inverzní otáčení zadní strany (Bp)
+                cube.Notation("b");
+                cube.Notation("b");
+                cube.Notation("b");
                 break;
             case "fp":
-                // Zde vložte kód pro provedení inverzní otáčení přední strany (Fp)
+               cube.Notation("f");
+               cube.Notation("f");
+               cube.Notation("f");
                 break;
 
 
