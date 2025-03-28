@@ -415,6 +415,34 @@ public class RubiksTurning {
                 cube.orange[1][0] = cube.orange[0][1];
                 cube.orange[0][1] = temp [0][0];
 
+                temp [0][0] = cube.yellow[2][2];
+                cube.yellow[2][2] = cube.yellow[0][0];
+                cube.yellow[0][0] = temp[0][0];
+                temp [0][0] = cube.yellow[0][2];
+                cube.yellow[0][2] = cube.yellow[2][0];
+                cube.yellow[1][2] = temp[0][0];
+
+                temp[0][0] = cube.yellow[0][1];
+                cube.yellow[0][1] = cube.yellow[2][1];
+                cube.yellow[2][1] = cube.yellow[0][0];
+                temp [0][0] = cube.yellow[1][2];
+                cube.yellow[1][2] = cube.yellow[1][0];
+                cube.yellow[1][0] = temp[0][0];
+
+                temp [0][0] = cube.white[2][2];
+                cube.white[2][2] = cube.white[0][0];
+                cube.white[0][0] = temp[0][0];
+                temp [0][0] = cube.white[0][2];
+                cube.white[0][2] = cube.white[2][0];
+                cube.white[1][2] = temp[0][0];
+
+                temp[0][0] = cube.white[0][1];
+                cube.white[0][1] = cube.white[2][1];
+                cube.white[2][1] = cube.white[0][0];
+                temp [0][0] = cube.white[1][2];
+                cube.white[1][2] = cube.white[1][0];
+                cube.white[1][0] = temp[0][0];
+
                 temp = cube.white;
                 cube.white = cube.green;
                 cube.green = cube.yellow;
@@ -483,28 +511,28 @@ public class RubiksTurning {
                 cube.yellow = cube.red;
                 cube.red =  temp;
             case "Tperm":
-                for (int i = 0; i < Tperm.length; i++) {
-                    cube.Notation(Tperm[i]);
+                for (String s : Tperm) {
+                    cube.Notation(s);
                 }
                 break;
             case "Japerm":
-                for (int i = 0; i < Japerm.length; i++) {
-                    cube.Notation(Japerm[i]);
+                for (String s : Japerm) {
+                    cube.Notation(s);
                 }
                 break;
             case "Jbperm":
-                for (int i = 0; i < Jbperm.length; i++) {
-                    cube.Notation(Jbperm[i]);
+                for (String s : Jbperm) {
+                    cube.Notation(s);
                 }
                 break;
             case "Yperm":
-                for (int i = 0; i < Yperm.length; i++) {
-                    cube.Notation(Yperm[i]);
+                for (String s : Yperm) {
+                    cube.Notation(s);
                 }
                 break;
             case "Rperm":
-                for (int i = 0; i < Rperm.length; i++) {
-                    cube.Notation(Rperm[i]);
+                for (String s : Rperm) {
+                    cube.Notation(s);
                 }
                 break;
             // vše udělám rekurzí!

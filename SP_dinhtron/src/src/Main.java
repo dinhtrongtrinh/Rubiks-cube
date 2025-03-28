@@ -12,6 +12,7 @@ public class Main {
         RubiksCube rubiksCube = new RubiksCube();
         Scanner input = new Scanner(System.in);
         LinkedList<String> notations = new LinkedList<String>();
+        rubiksCube.Scramble();
         rubiksCube.pritntRubiksCube();
         while (true) {
             String notation = input.nextLine().trim();
