@@ -426,8 +426,8 @@ public class RubiksTurning {
                 cube.white[0][1] = cube.white[2][1];
                 cube.white[2][1] = temp [0][0];
                 temp [0][0] = cube.white[1][2];
-                cube.white[1][2] = cube.white[0][2];
-                cube.white[0][2] = temp [0][0];
+                cube.white[1][2] = cube.white[1][0];
+                cube.white[1][0] = temp [0][0];
 
                 temp[0][0] = cube.blue[2][2];
                 cube.blue[2][2] = cube.blue[0][0];
@@ -440,8 +440,8 @@ public class RubiksTurning {
                 cube.blue[0][1] = cube.blue[2][1];
                 cube.blue[2][1] = temp [0][0];
                 temp [0][0] = cube.blue[1][2];
-                cube.blue[1][2] = cube.blue[0][2];
-                cube.blue[0][2] = temp [0][0];
+                cube.blue[1][2] = cube.blue[1][0];
+                cube.blue[1][0] = temp [0][0];
 
                 temp = cube.white;
                 cube.white = cube.green;
