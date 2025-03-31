@@ -4,7 +4,7 @@ public class RubiksTurning {
     private static String[] Tperm = new String[]{"R", "U", "Rp", "Up", "Rp", "F", "R2", "Up", "Rp", "Up", "R", "U", "Rp", "Fp"};
     private static String[] Japerm = new String[]{"R", "U", "Rp", "Fp", "R", "U", "Rp", "Up", "Rp", "F", "R2", "Up", "Rp", "Up"};
     private static String[] Jbperm = new String[]{"L", "Up", "Rp", "U", "Lp", "U2", "R", "Up", "Rp", "U2", "R"};
-    private static String[] Yperm = new String[]{"F", "R", "Up", "Rp", "Up", "R", "U", "Rp", "Fp", "R", "U", "Rp", "Up", "Rp", "F", "R", "Fp"};
+    private static String[] Yperm = new String[]{"R", "Up", "Rp", "Up", "R", "U", "Rp", "Fp", "R", "U", "Rp", "Up", "Rp", "F", "R"};
     private static String[] Rperm= new String[]{"R", "Up", "Rp", "Up", "R", "U", "R", "D", "Rp", "Up", "R", "Dp", "Rp", "U2", "Rp"};
 
     public static void Notation(RubiksCube cube,String notation) {
