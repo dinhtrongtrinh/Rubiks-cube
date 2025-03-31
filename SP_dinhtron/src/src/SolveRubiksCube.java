@@ -2,6 +2,8 @@ package src;
 
 import org.w3c.dom.Notation;
 
+import java.util.*;
+
 public class SolveRubiksCube {
     public static Solvedcube solvedcube = new Solvedcube();
     public static void SolvingCube(RubiksCube cube) {
@@ -15,9 +17,13 @@ public class SolveRubiksCube {
         }
     }
     private static boolean IsSolved(RubiksCube cube){
-        return true;
+        return Arrays.deepEquals(cube.white, Solvedcube.white) &&
+                Arrays.deepEquals(cube.yellow, Solvedcube.yellow) &&
+                Arrays.deepEquals(cube.blue, Solvedcube.blue) &&
+                Arrays.deepEquals(cube.green, Solvedcube.green) &&
+                Arrays.deepEquals(cube.red, Solvedcube.red) &&
+                Arrays.deepEquals(cube.orange, Solvedcube.orange);
     }
-
     // Rohy
     private static void WhiteFaceEdges(String notation) {
 
