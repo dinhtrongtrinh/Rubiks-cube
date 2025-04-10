@@ -1,10 +1,10 @@
 package com.example.demo;
 
-import java.awt.*;
 import java.util.LinkedList;
 import java.util.Scanner;
 
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     public static void main(String[] args) {
 
