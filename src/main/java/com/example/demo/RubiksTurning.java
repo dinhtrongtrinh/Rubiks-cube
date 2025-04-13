@@ -1,5 +1,5 @@
 package com.example.demo;
-
+/*
 public class RubiksTurning {
     private static String[] Tperm = new String[]{"R", "U", "Rp", "Up", "Rp", "F", "R2", "Up", "Rp", "Up", "R", "U", "Rp", "Fp"};
     private static String[] Japerm = new String[]{"R", "U", "Rp", "Fp", "R", "U", "Rp", "Up", "Rp", "F", "R2", "Up", "Rp", "Up"};
@@ -656,3 +656,4 @@ public class RubiksTurning {
 
 
 }
+*/
