@@ -71,14 +71,24 @@ public class Rotator {
         Face white = cube.getWhite();
 
         Piece[] temp = yellow.getRow(0);
+        yellow.setRow(0, red.getColumn(2));
+        red.setColumn(2, white.getRow(2));
+        white.setRow(2, orange.getColumn(0));
+        orange.setColumn(0, temp);
+    }
+
+    protected void rotateFrontPrime() {
+        cube.getGreen().rotateClockwise();
+        Face yellow = cube.getYellow();
+        Face red = cube.getRed();
+        Face orange = cube.getOrange();
+        Face white = cube.getWhite();
+
+        Piece[] temp = yellow.getRow(0);
         yellow.setRow(0, orange.getColumn(2));
         orange.setColumn(2, white.getRow(2));
         white.setRow(2, red.getColumn(0));
         red.setColumn(0, temp);
-    }
-
-    protected void rotateFrontPrime() {
-        // Implement counter-clockwise rotation
     }
     protected void rotateRightPrime() {
     }
@@ -92,7 +102,6 @@ public class Rotator {
     }
 
     protected void rotateLeftPrime() {
-    //fadfaf
     }
 
     protected void rotateBackPrime() {
