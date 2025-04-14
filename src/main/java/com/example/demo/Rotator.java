@@ -71,10 +71,10 @@ public class Rotator {
         Face white = cube.getWhite();
 
         Piece[] temp = yellow.getRow(0);
-        yellow.setRow(0, red.getColumn(2));
-        red.setColumn(2, white.getRow(2));
-        white.setRow(2, orange.getColumn(0));
-        orange.setColumn(0, temp);
+        yellow.setRowReverse(0, red.getColumn(0));
+        red.setColumn(0, white.getRow(2));
+        white.setRowReverse(2, orange.getColumn(2));
+        orange.setColumn(2, temp);
     }
 
     protected void rotateFrontPrime() {
@@ -85,16 +85,37 @@ public class Rotator {
         Face white = cube.getWhite();
 
         Piece[] temp = yellow.getRow(0);
-        yellow.setRow(0, orange.getColumn(2));
+        yellow.setRowReverse(0, orange.getColumn(2));
         orange.setColumn(2, white.getRow(2));
-        white.setRow(2, red.getColumn(0));
+        white.setRowReverse(2, red.getColumn(0));
         red.setColumn(0, temp);
     }
     protected void rotateRightPrime() {
+        cube.getRed().rotateCounterClockwise();
+        Face yellow = cube.getYellow();
+        Face blue = cube.getBlue();
+        Face green = cube.getGreen();
+        Face white = cube.getWhite();
+
+        Piece[] temp = yellow.getColumn(2);
+        yellow.setColumn(2, green.getColumn(2));
+        green.setColumn(2, white.getColumn(2));
+        white.setColumnReverse(2, blue.getColumn(0));
+        blue.setColumnReverse(0, temp);
     }
 
     protected void rotateRight() {
+        cube.getRed().rotateClockwise();
+        Face yellow = cube.getYellow();
+        Face blue = cube.getBlue();
+        Face green = cube.getGreen();
+        Face white = cube.getWhite();
 
+        Piece[] temp = yellow.getColumn(2);
+        yellow.setColumnReverse(2, blue.getColumn(0));
+        blue.setColumnReverse(0, white.getColumn(2));
+        white.setColumn(2, green.getColumn(2));
+        green.setColumn(2, temp);
     }
 
     protected void rotateLeft() {

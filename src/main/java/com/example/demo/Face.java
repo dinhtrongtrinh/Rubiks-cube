@@ -51,6 +51,21 @@ public class Face {
             pieces[i][col] = newColumn[i];
         }
     }
+    public void setRowReverse(int row, Piece[] newRow) {
+        // Reverse the input array before setting
+        Piece[] reversedRow = new Piece[3];
+        for (int i = 0; i < 3; i++) {
+            reversedRow[i] = newRow[2 - i];  // Reverse the order (0→2, 1→1, 2→0)
+        }
+        System.arraycopy(reversedRow, 0, pieces[row], 0, 3);
+    }
+
+    public void setColumnReverse(int col, Piece[] newColumn) {
+        // Reverse the input array before setting
+        for (int i = 0; i < 3; i++) {
+            pieces[i][col] = newColumn[2 - i];  // Reverse the order (0→2, 1→1, 2→0)
+        }
+    }
 
     public void rotateClockwise() {
         Piece[][] rotated = new Piece[3][3];
