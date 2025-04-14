@@ -16,6 +16,6 @@ public class Piece {
 
     @Override
     public String toString() {
-        return color.getAnsiCode() + label + Color.RESET;
+        return color.getAnsiCode() + label + "\u001B[0m";
     }
 }

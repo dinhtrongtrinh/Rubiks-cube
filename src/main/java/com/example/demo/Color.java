@@ -7,8 +7,7 @@ public enum Color {
     BLUE("\u001B[44;30m"),
     GREEN("\u001B[42;30m"),
     RED("\u001B[41;30m"),
-    YELLOW("\u001B[43;30m"),
-    RESET("\u001B[0m");
+    YELLOW("\u001B[43;30m");
 
     private final String ansiCode;
 

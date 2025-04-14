@@ -3,14 +3,14 @@ package com.example.demo;
 
 public class CubePrinter {
     public void print(RubiksCube cube) {
-        printFace(cube.getWhite(), "           ");
+        printFace(cube.getWhite(), "            ");
         System.out.println();
 
         printAdjacentFaces(cube.getOrange(), cube.getGreen(),
                 cube.getRed(), cube.getBlue());
         System.out.println();
 
-        printFace(cube.getYellow(), "           ");
+        printFace(cube.getYellow(), "            ");
     }
 
     private void printFace(Face face, String prefix) {
