@@ -92,7 +92,7 @@ public class Rotator {
     }
 
     protected void rotateLeftPrime() {
-
+    //fadfaf
     }
 
     protected void rotateBackPrime() {
