@@ -119,18 +119,60 @@ public class Rotator {
     }
 
     protected void rotateLeft() {
+        cube.getOrange().rotateClockwise();
+        Face yellow = cube.getYellow();
+        Face blue = cube.getBlue();
+        Face green = cube.getGreen();
+        Face white = cube.getWhite();
+
+        Piece[] temp = yellow.getColumn(0);
+        yellow.setColumn(0, green.getColumn(0));
+        green.setColumn(0, white.getColumn(0));
+        white.setColumnReverse(0, blue.getColumn(2));
+        blue.setColumnReverse(2, temp);
 
     }
 
     protected void rotateLeftPrime() {
-    }
+        cube.getOrange().rotateCounterClockwise();
+        Face yellow = cube.getYellow();
+        Face blue = cube.getBlue();
+        Face green = cube.getGreen();
+        Face white = cube.getWhite();
 
-    protected void rotateBackPrime() {
-
+        Piece[] temp = yellow.getColumn(0);
+        yellow.setColumnReverse(0, blue.getColumn(2));
+        blue.setColumnReverse(2, white.getColumn(0));
+        white.setColumn(0, green.getColumn(0));
+        green.setColumn(0, temp);
     }
 
     protected void rotateBack() {
+        cube.getBlue().rotateClockwise();
+        Face yellow = cube.getYellow();
+        Face red = cube.getRed();
+        Face orange = cube.getOrange();
+        Face white = cube.getWhite();
 
+        Piece[] temp = yellow.getRow(2);
+        yellow.setRow(2, red.getColumn(2));
+        red.setColumn(2, white.getRow(0));
+        white.setRow(0, orange.getColumn(0));
+        orange.setColumn(0, temp);
+    }
+
+    protected void rotateBackPrime() {
+        cube.getBlue().rotateCounterClockwise();
+        Face yellow = cube.getYellow();
+        Face red = cube.getRed();
+        Face orange = cube.getOrange();
+        Face white = cube.getWhite();
+
+        Piece[] temp = yellow.getRow(2);
+        yellow.setRow(2, orange.getColumn(0));
+        orange.setColumn(0, white.getRow(0));
+        white.setRow(0, red.getColumn(2));
+        red.setColumn(2, temp);
     }
 
     // Add all other rotation methods here...
