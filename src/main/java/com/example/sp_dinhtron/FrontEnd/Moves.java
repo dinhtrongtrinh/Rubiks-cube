@@ -1,102 +1,154 @@
 package com.example.sp_dinhtron.FrontEnd;
 
 import javafx.animation.RotateTransition;
+import javafx.application.Platform;
 import javafx.geometry.Point3D;
 import javafx.scene.Group;
 import javafx.scene.transform.Rotate;
 import javafx.util.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Moves {
-    private final int[][][] cubieIds;
-    private final Group root;
+    private final RubiksCube3D cube3D;
     private boolean isAnimating = false;
-    private Group tempGroup = new Group();
+    private final Group tempGroup = new Group();
 
-    public Moves(int[][][] cubieIds, Group root) {
-        this.cubieIds = cubieIds;
-        this.root = root;
-        this.root.getChildren().add(tempGroup);
+    public Moves(RubiksCube3D cube3D) {
+        this.cube3D = cube3D;
+        cube3D.getRoot().getChildren().add(tempGroup);
         tempGroup.setVisible(false);
-    }
-
-    public void R() {
-        if (isAnimating) return;
-        isAnimating = true;
-
-        // Get all cubie IDs on the right face (x = 2)
-        int[] rightFaceIds = new int[9];
-        int index = 0;
-        for (int y = 0; y < 3; y++) {
-            for (int z = 0; z < 3; z++) {
-                rightFaceIds[index++] = cubieIds[2][y][z];
-            }
-        }
-
-        // Animate would go here (using the IDs to find visual cubies)
-        // For now just update the ID array
-
-        // Rotate the layer 90 degrees clockwise in the ID array
-        int[][] layer = new int[3][3];
-        for (int y = 0; y < 3; y++) {
-            for (int z = 0; z < 3; z++) {
-                layer[y][z] = cubieIds[2][y][z];
-            }
-        }
-
-        int[][] rotated = rotateLayerClockwise(layer);
-        for (int y = 0; y < 3; y++) {
-            for (int z = 0; z < 3; z++) {
-                cubieIds[2][y][z] = rotated[y][z];
-            }
-        }
-
-        isAnimating = false;
     }
 
     public void U() {
         if (isAnimating) return;
         isAnimating = true;
 
-        // Get all cubie IDs on the up face (y = 0)
-        int[] upFaceIds = new int[9];
-        int index = 0;
-        for (int x = 0; x < 3; x++) {
-            for (int z = 0; z < 3; z++) {
-                upFaceIds[index++] = cubieIds[x][0][z];
+        // 1. Get current IDs from top face
+        List<Integer> idsToRotate = new ArrayList<>();
+        int[][] topFace = cube3D.getTopFaceIds();
+        for (int[] row : topFace) {
+            for (int id : row) {
+                idsToRotate.add(id);
             }
         }
 
-        // Rotate the layer 90 degrees clockwise in the ID array
-        int[][] layer = new int[3][3];
-        for (int x = 0; x < 3; x++) {
-            for (int z = 0; z < 3; z++) {
-                layer[x][z] = cubieIds[x][0][z];
-            }
-        }
+        // 2. Animate using IDs
+        animateRotation(idsToRotate, Rotate.Y_AXIS, 90, () -> {
+            // 3. Get current top face IDs
+            int[][] currentIds = cube3D.getTopFaceIds();
+            int[][][] cubieIds = cube3D.getCubieIds();
 
-        int[][] rotated = new int[3][3];
-        for (int x = 0; x < 3; x++) {
-            for (int z = 0; z < 3; z++) {
-                rotated[x][z] = layer[z][2 - x];
-            }
-        }
+            // 4. Rotate face (clockwise) - optimized version
+            // Corners rotation
+            int temp = cubieIds[0][0][0];
+            cubieIds[0][0][0] = cubieIds[2][0][0];
+            cubieIds[2][0][0] = cubieIds[2][0][2];
+            cubieIds[2][0][2] = cubieIds[0][0][2];
+            cubieIds[0][0][2] = temp;
 
-        for (int x = 0; x < 3; x++) {
-            for (int z = 0; z < 3; z++) {
-                cubieIds[x][0][z] = rotated[x][z];
-            }
-        }
+            // Edges rotation
+            temp = cubieIds[1][0][0];
+            cubieIds[1][0][0] = cubieIds[2][0][1];
+            cubieIds[2][0][1] = cubieIds[1][0][2];
+            cubieIds[1][0][2] = cubieIds[0][0][1];
+            cubieIds[0][0][1] = temp;
 
-        isAnimating = false;
+            isAnimating = false;
+        });
     }
 
-    private int[][] rotateLayerClockwise(int[][] layer) {
-        int[][] rotated = new int[3][3];
-        for (int y = 0; y < 3; y++) {
-            for (int z = 0; z < 3; z++) {
-                rotated[y][z] = layer[2 - z][y];
+    public void R() {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        // 1. Get current IDs from right face using getRightFaceIds()
+        int[][] rightFaceIds = cube3D.getRightFaceIds();
+        List<Integer> idsToRotate = new ArrayList<>();
+        for (int x = 0; x < 3; x++) {
+            for (int y = 0; y < 3; y++) {
+                idsToRotate.add(rightFaceIds[x][y]);
             }
         }
-        return rotated;
+
+        // 2. Animate using IDs
+        animateRotation(idsToRotate, Rotate.X_AXIS, -90, () -> {
+            // 3. Get cubie IDs
+            int[][][] cubieIds = cube3D.getCubieIds();
+
+            // 4. Rotate edges (middle layer)
+            int temp = cubieIds[1][2][0]; // Store front-top-right
+            cubieIds[1][2][0] = cubieIds[0][2][1];
+            cubieIds[0][2][1] = cubieIds[1][2][2];
+            cubieIds[1][2][2] = cubieIds[2][2][1];
+            cubieIds[2][2][1] = temp;
+
+            // 5. Rotate corners
+            temp = cubieIds[0][2][0];
+            cubieIds[0][2][0] = cubieIds[0][2][2];
+            cubieIds[0][2][2] = cubieIds[2][2][2];
+            cubieIds[2][2][2] = cubieIds[2][2][0];
+            cubieIds[2][2][0] = temp;
+
+            isAnimating = false;
+        });
+    }
+
+    // Helper to get face IDs (either by y-level or x-level)
+    private List<Integer> getFaceIds(int level, boolean isYLevel) {
+        List<Integer> ids = new ArrayList<>();
+        for (int a = 0; a < 3; a++) {
+            for (int b = 0; b < 3; b++) {
+                if (isYLevel) {
+                    ids.add(cube3D.getCubieIds()[a][level][b]);
+                } else {
+                    ids.add(cube3D.getCubieIds()[level][a][b]);
+                }
+            }
+        }
+        return ids;
+    }
+
+    private void animateRotation(List<Integer> cubieIds, Point3D axis,
+                                 double angle, Runnable onFinished) {
+        // 1. Convert IDs to Cubie objects
+        List<Cubie> cubiesToMove = new ArrayList<>();
+        for (int id : cubieIds) {
+            Cubie c = cube3D.getCubieById(id);
+            if (c != null) {
+                cubiesToMove.add(c);
+            } else {
+                System.err.println("Missing cubie: " + id);
+            }
+        }
+
+        // 2. Prepare animation group
+        Platform.runLater(() -> {
+            tempGroup.getChildren().clear();
+            cubiesToMove.forEach(c -> {
+                cube3D.getRoot().getChildren().remove(c.getCubieGroup());
+                tempGroup.getChildren().add(c.getCubieGroup());
+            });
+            tempGroup.setVisible(true);
+        });
+
+        // 3. Configure animation
+        RotateTransition rt = new RotateTransition(Duration.seconds(0.3), tempGroup);
+        rt.setAxis(axis);
+        rt.setByAngle(angle);
+
+        // 4. Completion handler
+        rt.setOnFinished(e -> Platform.runLater(() -> {
+            cubiesToMove.forEach(c -> {
+                c.getCubieGroup().getTransforms().add(new Rotate(angle, axis));
+                cube3D.getRoot().getChildren().add(c.getCubieGroup());
+            });
+            tempGroup.getChildren().clear();
+            tempGroup.setVisible(false);
+            onFinished.run();
+        }));
+
+        // 5. Start animation
+        rt.play();
     }
 }

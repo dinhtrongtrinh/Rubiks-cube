@@ -1,87 +1,71 @@
 package com.example.sp_dinhtron.FrontEnd;
 
 import javafx.scene.Group;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.transform.Rotate;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RubiksCube3D {
-    private final Group root;
-    private final Cubie[][][] cubies;
-    private final int[][][] cubieIds;
+    private final Group root = new Group();
+    private final Cubie[][][] cubies = new Cubie[3][3][3];
+    private final int[][][] cubieIds = new int[3][3][3];
+    private final Map<Integer, Cubie> idToCubie = new HashMap<>();
     private final Moves moves;
-    private double mousePosX, mousePosY;
-    private double mouseOldX, mouseOldY;
     private final Rotate xRotate = new Rotate(0, Rotate.X_AXIS);
     private final Rotate yRotate = new Rotate(0, Rotate.Y_AXIS);
 
     public RubiksCube3D() {
-        this.root = new Group();
-        this.cubies = new Cubie[3][3][3];
-        this.cubieIds = new int[3][3][3];
-        this.moves = new Moves(cubieIds, root);
-
-        // Initialize rotation transforms
         root.getTransforms().addAll(xRotate, yRotate);
+        this.moves = new Moves(this);
+        initializeCube();
+    }
 
-        // Create all cubies with unique IDs
+    private void initializeCube() {
         double spacing = 55;
-        int idCounter = 0;
         for (int x = 0; x < 3; x++) {
             for (int y = 0; y < 3; y++) {
                 for (int z = 0; z < 3; z++) {
-                    double posX = (x - 1) * spacing;
-                    double posY = (y - 1) * spacing;
-                    double posZ = (z - 1) * spacing;
-
-                    cubieIds[x][y][z] = idCounter;
-                    cubies[x][y][z] = new Cubie(idCounter, posX, posY, posZ);
-                    root.getChildren().add(cubies[x][y][z].getCubieGroup());
-                    idCounter++;
+                    int id = x*100 + y*10 + z;
+                    Cubie cubie = new Cubie(id, (x-1)*spacing, (y-1)*spacing, (z-1)*spacing);
+                    cubies[x][y][z] = cubie;
+                    cubieIds[x][y][z] = id;
+                    idToCubie.put(id, cubie);
+                    root.getChildren().add(cubie.getCubieGroup());
                 }
             }
         }
     }
 
-    public Group getRoot() {
-        return root;
+    public int[][] getTopFaceIds() {
+        int[][] ids = new int[3][3];
+        for (int x = 0; x < 3; x++) {
+            for (int z = 0; z < 3; z++) {
+                ids[x][z] = cubieIds[0][x][z];
+            }
+        }
+        return ids;
     }
-
-    public void handleMousePressed(MouseEvent event) {
-        mouseOldX = event.getSceneX();
-        mouseOldY = event.getSceneY();
+    public int[][] getRightFaceIds() {
+        int[][] ids = new int[3][3];
+        for (int y = 0; y < 3; y++) {
+            for (int z = 0; z < 3; z++) {
+                ids[y][z] = cubieIds[y][2][z];
+            }
+        }
+        return ids;
     }
+    public int[][] getFrontFaceIds() { return cubieIds[2]; }
+    public int[][] getBottomFaceIds() { return cubieIds[0]; }
+    public int[][] getLeftFaceIds() { return cubieIds[1]; }
+    public int[][] getBackFaceIds() { return cubieIds[2]; }
 
-    public void handleMouseDragged(MouseEvent event) {
-        mousePosX = event.getSceneX();
-        mousePosY = event.getSceneY();
+    public Cubie[][][] getCubies() { return cubies; }
 
-        double deltaX = (mousePosX - mouseOldX) * 0.5;
-        double deltaY = (mousePosY - mouseOldY) * 0.5;
 
-        yRotate.setAngle(yRotate.getAngle() + deltaX);
-        xRotate.setAngle(xRotate.getAngle() - deltaY);
+    public Group getRoot() { return root; }
+    public int[][][] getCubieIds() { return cubieIds; }
+    public Cubie getCubieById(int id) { return idToCubie.get(id); }
 
-        mouseOldX = mousePosX;
-        mouseOldY = mousePosY;
-    }
-
-    public void R() {
-        moves.R();
-        updateCubiesFromIds();
-    }
-
-    public void U() {
-        moves.U();
-        updateCubiesFromIds();
-    }
-
-    private void updateCubiesFromIds() {
-        // This would be needed if we need to sync visual cubies with ID array
-        // Currently not needed as we're just tracking IDs
-    }
-
-    public void resetView() {
-        xRotate.setAngle(0);
-        yRotate.setAngle(0);
-    }
+    public void U() { moves.U(); }
+    public void R() { moves.R(); }
 }

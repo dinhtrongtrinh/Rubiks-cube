@@ -4,76 +4,61 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Box;
-import javafx.scene.transform.Rotate;
 import javafx.scene.transform.Translate;
 
 public class Cubie {
+    // Size of each small cube piece
     private static final double SIZE = 50;
-    private final Group cubieGroup;
-    private final int id;
-    private final Color[] faceColors;
 
+    // JavaFX container for all faces
+    private final Group cubieGroup;
+
+    // Array for the 6 colored faces
+    private final Box[] faces = new Box[6];
+
+    // Unique ID (like 000, 010, 222)
+    private final int id;
+
+    // Constructor creates cubie with ID at position
     public Cubie(int id, double xPos, double yPos, double zPos) {
         this.id = id;
         this.cubieGroup = new Group();
-        this.faceColors = new Color[6];
-
-        // Initialize with default Rubik's cube colors
-        setDefaultColors();
         createFaces();
-
-        // Position the cubie
         cubieGroup.getTransforms().add(new Translate(xPos, yPos, zPos));
     }
 
-    private void setDefaultColors() {
-        // Order: Up, Down, Front, Back, Right, Left
-        faceColors[0] = Color.WHITE;    // Up
-        faceColors[1] = Color.YELLOW;   // Down
-        faceColors[2] = Color.RED;      // Front
-        faceColors[3] = Color.ORANGE;   // Back
-        faceColors[4] = Color.BLUE;     // Right
-        faceColors[5] = Color.GREEN;    // Left
-    }
-
+    // Builds all six colored faces
     private void createFaces() {
-        double faceThickness = 1.0;
+        double thickness = 1.0;
+        Color[] colors = {
+                Color.WHITE, Color.YELLOW, // Up/Down
+                Color.RED, Color.ORANGE,  // Front/Back
+                Color.BLUE, Color.GREEN   // Right/Left
+        };
 
-        // Create 6 faces with different colors
-        Box upFace = createFace(SIZE, faceThickness, SIZE, faceColors[0]);
-        upFace.setTranslateY(-SIZE/2 + faceThickness/2);
+        // Create each face with position and color
+        faces[0] = createFace(SIZE, thickness, SIZE, colors[0], 0, -SIZE/2, 0); // Up
+        faces[1] = createFace(SIZE, thickness, SIZE, colors[1], 0, SIZE/2, 0);  // Down
+        faces[2] = createFace(SIZE, SIZE, thickness, colors[2], 0, 0, -SIZE/2); // Front
+        faces[3] = createFace(SIZE, SIZE, thickness, colors[3], 0, 0, SIZE/2);  // Back
+        faces[4] = createFace(thickness, SIZE, SIZE, colors[4], -SIZE/2, 0, 0); // Right
+        faces[5] = createFace(thickness, SIZE, SIZE, colors[5], SIZE/2, 0, 0);  // Left
 
-        Box downFace = createFace(SIZE, faceThickness, SIZE, faceColors[1]);
-        downFace.setTranslateY(SIZE/2 - faceThickness/2);
-
-        Box frontFace = createFace(SIZE, SIZE, faceThickness, faceColors[2]);
-        frontFace.setTranslateZ(-SIZE/2 + faceThickness/2);
-
-        Box backFace = createFace(SIZE, SIZE, faceThickness, faceColors[3]);
-        backFace.setTranslateZ(SIZE/2 - faceThickness/2);
-
-        Box rightFace = createFace(faceThickness, SIZE, SIZE, faceColors[4]);
-        rightFace.setTranslateX(-SIZE/2 + faceThickness/2);
-
-        Box leftFace = createFace(faceThickness, SIZE, SIZE, faceColors[5]);
-        leftFace.setTranslateX(SIZE/2 - faceThickness/2);
-
-        cubieGroup.getChildren().addAll(upFace, downFace, frontFace, backFace, rightFace, leftFace);
+        cubieGroup.getChildren().addAll(faces);
     }
 
-    private Box createFace(double w, double h, double d, Color color) {
+    // Helper to create one face
+    private Box createFace(double w, double h, double d, Color color,
+                           double x, double y, double z) {
         Box face = new Box(w, h, d);
-        PhongMaterial material = new PhongMaterial();
-        material.setDiffuseColor(color);
-        face.setMaterial(material);
+        face.setMaterial(new PhongMaterial(color));
+        face.setTranslateX(x);
+        face.setTranslateY(y);
+        face.setTranslateZ(z);
         return face;
     }
 
-    public Group getCubieGroup() {
-        return cubieGroup;
-    }
-
-    public int getId() {
-        return id;
-    }
+    // Getter methods
+    public Group getCubieGroup() { return cubieGroup; }
+    public int getId() { return id; }
 }
