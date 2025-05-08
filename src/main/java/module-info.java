@@ -20,9 +20,5 @@ module com.example.sp_dinhtron {
     exports com.example.sp_dinhtron.FrontEnd;
     opens com.example.sp_dinhtron.FrontEnd to javafx.fxml;
     exports com.example.sp_dinhtron;
-    /*
-    exports com.example.sp_dinhtron.FrontEnd;
-    opens com.example.sp_dinhtron.FrontEnd to javafx.fxml;
 
-     */
 }

@@ -6,59 +6,75 @@ import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Box;
 import javafx.scene.transform.Translate;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public class Cubie {
-    // Size of each small cube piece
-    private static final double SIZE = 50;
+    public enum Face {
+        UP, DOWN, LEFT, RIGHT, FRONT, BACK
+    }
 
-    // JavaFX container for all faces
+    private static final double SIZE = 50; // Size of the main cube
+    private static final double STICKER_SIZE = 46.0; // Size of each sticker face
+    private static final double STICKER_THICKNESS = 1.0; // Thickness of sticker boxes
+    private static final double OFFSET = SIZE / 2 + STICKER_THICKNESS / 2; // How far stickers are from the center
+
     private final Group cubieGroup;
-
-    // Array for the 6 colored faces
-    private final Box[] faces = new Box[6];
-
-    // Unique ID (like 000, 010, 222)
+    private final Box coreBox;
+    private final Map<Face, Box> stickers = new EnumMap<>(Face.class);
     private final int id;
 
-    // Constructor creates cubie with ID at position
     public Cubie(int id, double xPos, double yPos, double zPos) {
         this.id = id;
         this.cubieGroup = new Group();
-        createFaces();
+
+        // Main gray cubie
+        coreBox = new Box(SIZE, SIZE, SIZE);
+        coreBox.setMaterial(new PhongMaterial(Color.GRAY));
+        cubieGroup.getChildren().add(coreBox);
+
+        // Add 3D box stickers on each visible face
+        addSticker(Face.UP,     0, -OFFSET, 0, STICKER_SIZE, STICKER_THICKNESS, STICKER_SIZE);
+        addSticker(Face.DOWN,   0,  OFFSET, 0, STICKER_SIZE, STICKER_THICKNESS, STICKER_SIZE);
+        addSticker(Face.LEFT,  -OFFSET, 0, 0, STICKER_THICKNESS, STICKER_SIZE, STICKER_SIZE);
+        addSticker(Face.RIGHT,  OFFSET, 0, 0, STICKER_THICKNESS, STICKER_SIZE, STICKER_SIZE);
+        addSticker(Face.FRONT,  0, 0, -OFFSET, STICKER_SIZE, STICKER_SIZE, STICKER_THICKNESS);
+        addSticker(Face.BACK,   0, 0,  OFFSET, STICKER_SIZE, STICKER_SIZE, STICKER_THICKNESS);
+
+        // Position this cubie in the scene
         cubieGroup.getTransforms().add(new Translate(xPos, yPos, zPos));
     }
 
-    // Builds all six colored faces
-    private void createFaces() {
-        double thickness = 1.0;
-        Color[] colors = {
-                Color.WHITE, Color.YELLOW, // Up/Down
-                Color.RED, Color.ORANGE,  // Front/Back
-                Color.BLUE, Color.GREEN   // Right/Left
-        };
-
-        // Create each face with position and color
-        faces[0] = createFace(SIZE, thickness, SIZE, colors[0], 0, -SIZE/2, 0); // Up
-        faces[1] = createFace(SIZE, thickness, SIZE, colors[1], 0, SIZE/2, 0);  // Down
-        faces[2] = createFace(SIZE, SIZE, thickness, colors[2], 0, 0, -SIZE/2); // Front
-        faces[3] = createFace(SIZE, SIZE, thickness, colors[3], 0, 0, SIZE/2);  // Back
-        faces[4] = createFace(thickness, SIZE, SIZE, colors[4], -SIZE/2, 0, 0); // Right
-        faces[5] = createFace(thickness, SIZE, SIZE, colors[5], SIZE/2, 0, 0);  // Left
-
-        cubieGroup.getChildren().addAll(faces);
+    private void addSticker(Face face, double x, double y, double z, double w, double h, double d) {
+        Box sticker = new Box(w, h, d);
+        sticker.setMaterial(new PhongMaterial(Color.GRAY)); // default sticker color
+        sticker.setTranslateX(x);
+        sticker.setTranslateY(y);
+        sticker.setTranslateZ(z);
+        stickers.put(face, sticker);
+        cubieGroup.getChildren().add(sticker);
     }
 
-    // Helper to create one face
-    private Box createFace(double w, double h, double d, Color color,
-                           double x, double y, double z) {
-        Box face = new Box(w, h, d);
-        face.setMaterial(new PhongMaterial(color));
-        face.setTranslateX(x);
-        face.setTranslateY(y);
-        face.setTranslateZ(z);
-        return face;
+    public void setStickerColor(Face face, Color color) {
+        Box sticker = stickers.get(face);
+        if (sticker != null) {
+            sticker.setMaterial(new PhongMaterial(color));
+        }
     }
 
-    // Getter methods
-    public Group getCubieGroup() { return cubieGroup; }
-    public int getId() { return id; }
+    public Color getStickerColor(Face face) {
+        Box sticker = stickers.get(face);
+        if (sticker != null && sticker.getMaterial() instanceof PhongMaterial mat) {
+            return (Color) mat.getDiffuseColor();
+        }
+        return Color.GRAY;
+    }
+
+    public Group getCubieGroup() {
+        return cubieGroup;
+    }
+
+    public int getId() {
+        return id;
+    }
 }

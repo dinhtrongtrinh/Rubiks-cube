@@ -17,19 +17,22 @@ public class HelloApplication extends Application {
         scene.setFill(Color.GRAY);
 
         // Mouse controlsu
-        //scene.setOnMousePressed(cube::handleMousePressed);
-        //scene.setOnMouseDragged(cube::handleMouseDragged);
+        scene.setOnMousePressed(cube::handleMousePressed);
+        scene.setOnMouseDragged(cube::handleMouseDragged);
 
         // Keyboard controls
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.R) cube.R();
             if (e.getCode() == KeyCode.U) cube.U();
+            //if (e.getCode() == KeyCode.L) cube.L();
+            cube.printCubeState();
             //if (e.getCode() == KeyCode.E) cube.resetView();
         });
 
+
         // Camera setup
         PerspectiveCamera camera = new PerspectiveCamera(true);
-        camera.setTranslateZ(-800);
+        camera.setTranslateZ(-900);
         camera.setNearClip(0.1);
         camera.setFarClip(10000.0);
         camera.setTranslateY(0);
@@ -40,8 +43,8 @@ public class HelloApplication extends Application {
         stage.setTitle("3D Rubik's Cube");
         stage.setScene(scene);
         stage.show();
+        cube.printCubeState();
     }
-
     public static void main(String[] args) {
         launch(args);
     }
