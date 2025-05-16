@@ -14,12 +14,12 @@ module com.example.sp_dinhtron {
     requires java.desktop;
     requires java.logging;
 
-    opens com.example.sp_dinhtron to javafx.fxml;
+    opens cz.fel.cvut.sp_dinhtron to javafx.fxml;
 
 
-    exports com.example.sp_dinhtron.backend;
-    opens com.example.sp_dinhtron.backend to javafx.fxml;
-    exports com.example.sp_dinhtron.frontend;
-    opens com.example.sp_dinhtron.frontend to javafx.fxml;
-    exports com.example.sp_dinhtron;
+    exports cz.fel.cvut.sp_dinhtron.backend;
+    opens cz.fel.cvut.sp_dinhtron.backend to javafx.fxml;
+    exports cz.fel.cvut.sp_dinhtron.frontend;
+    opens cz.fel.cvut.sp_dinhtron.frontend to javafx.fxml;
+    exports cz.fel.cvut.sp_dinhtron;
 }
