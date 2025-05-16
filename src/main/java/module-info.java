@@ -2,6 +2,7 @@ module com.example.sp_dinhtron {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
+    requires javafx.swing; // <- přidej toto
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
@@ -11,14 +12,14 @@ module com.example.sp_dinhtron {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
     requires java.desktop;
+    requires java.logging;
 
     opens com.example.sp_dinhtron to javafx.fxml;
 
 
-    exports com.example.sp_dinhtron.BackEnd;
-    opens com.example.sp_dinhtron.BackEnd to javafx.fxml;
-    exports com.example.sp_dinhtron.FrontEnd;
-    opens com.example.sp_dinhtron.FrontEnd to javafx.fxml;
+    exports com.example.sp_dinhtron.backend;
+    opens com.example.sp_dinhtron.backend to javafx.fxml;
+    exports com.example.sp_dinhtron.frontend;
+    opens com.example.sp_dinhtron.frontend to javafx.fxml;
     exports com.example.sp_dinhtron;
-
 }
